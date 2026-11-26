@@ -6,7 +6,7 @@ import { Icon } from "./icons";
 export type TickerItem = { key: string; name: string; tone: "up" | "down" | "flat" | "new"; label: string };
 
 /* `href` maps an item to its page; return null for a ticker that only shows. */
-export function Ticker({ items, href = (it) => `/tag/${it.key}` }: { items: TickerItem[]; href?: (it: TickerItem) => string | null }) {
+export function Ticker({ items, href = (it) => `/topic/${it.key}` }: { items: TickerItem[]; href?: (it: TickerItem) => string | null }) {
   const [paused, setPaused] = useState(false);
   if (!items.length) return null;
   const row = [...items, ...items];
