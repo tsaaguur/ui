@@ -13,8 +13,8 @@ pictograms, marks that move, inputs, navigation, feedback, data display,
 surfaces and the story board. Everything in it was drawn and written for
 Tsaaguur; there is no icon package, no emoji, no borrowed component.
 
-Documented and demoed at https://ui.tsaaguur.mn (source: `site/` in this repo,
-a pnpm workspace package; `pnpm site:dev` at the root).
+Documented and demoed by the site in `site/` (a pnpm workspace package): run
+`pnpm site:dev` at the root. It is not hosted.
 Used by https://lab.tsaaguur.mn (source: `tsaaguur/lab`).
 
 ## Shape
