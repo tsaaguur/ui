@@ -42,12 +42,18 @@ export function Textarea({ label, hint, error, className = "", ...rest }: FieldP
   );
 }
 
-export function SearchField({ value, onChange, placeholder = "Хайх...", name = "q", className = "" }: { value: string; onChange: (v: string) => void; placeholder?: string; name?: string; className?: string }) {
+/** The "/" key hint inside a search field, as other sites show it. Hidden while the field has focus or text. */
+export function SlashKey({ className = "" }: { className?: string }) {
+  return <kbd aria-hidden="true" className={`pointer-events-none shrink-0 rounded-[5px] border border-[color-mix(in_srgb,currentColor_30%,transparent)] px-1.5 text-[11px] font-semibold leading-[17px] opacity-70 ${className}`}>/</kbd>;
+}
+
+/** `shortcut`: shows the "/" key and marks the input with `data-slash`, so the app's one key handler can focus it. */
+export function SearchField({ value, onChange, placeholder = "Хайх...", name = "q", className = "", shortcut = false }: { value: string; onChange: (v: string) => void; placeholder?: string; name?: string; className?: string; shortcut?: boolean }) {
   return (
-    <span className={`tz-field ${className}`}>
+    <span className={`tz-field group/search ${className}`}>
       <Icon name="search" className="h-4 w-4 shrink-0 text-muted-foreground" />
-      <input name={name} type="search" value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} aria-label={placeholder} className="min-w-0 flex-1 bg-transparent outline-none placeholder:text-muted-foreground/70" />
-      {value ? <button type="button" onClick={() => onChange("")} aria-label="Цэвэрлэх" className="grid h-5 w-5 place-items-center rounded-full hover:bg-muted"><Icon name="close" className="h-3 w-3" /></button> : null}
+      <input name={name} type="search" value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} aria-label={placeholder} data-slash={shortcut ? "" : undefined} className="min-w-0 flex-1 bg-transparent outline-none placeholder:text-muted-foreground/70" />
+      {value ? <button type="button" onClick={() => onChange("")} aria-label="Цэвэрлэх" className="grid h-5 w-5 place-items-center rounded-full hover:bg-muted"><Icon name="close" className="h-3 w-3" /></button> : shortcut ? <SlashKey className="text-muted-foreground group-focus-within/search:hidden" /> : null}
     </span>
   );
 }
