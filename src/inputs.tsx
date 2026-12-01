@@ -52,7 +52,7 @@ export function SearchField({ value, onChange, placeholder = "Хайх...", name
   return (
     <span className={`tz-field group/search ${className}`}>
       <Icon name="search" className="h-4 w-4 shrink-0 text-muted-foreground" />
-      <input name={name} type="search" value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} aria-label={placeholder} data-slash={shortcut ? "" : undefined} className="min-w-0 flex-1 bg-transparent outline-none placeholder:text-muted-foreground/70" />
+      <input name={name} type="search" value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} aria-label={placeholder} autoComplete="off" data-slash={shortcut ? "" : undefined} className="min-w-0 flex-1 bg-transparent outline-none placeholder:text-muted-foreground/70" />
       {value ? <button type="button" onClick={() => onChange("")} aria-label="Цэвэрлэх" className="grid h-5 w-5 place-items-center rounded-full hover:bg-muted"><Icon name="close" className="h-3 w-3" /></button> : shortcut ? <SlashKey className="text-muted-foreground group-focus-within/search:hidden" /> : null}
     </span>
   );

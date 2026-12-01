@@ -70,9 +70,17 @@ function useTrap(open: boolean, onClose: () => void) {
   return ref;
 }
 
-export function Dialog({ open, onClose, title, children, footer, className = "" }: { open: boolean; onClose: () => void; title: string; children: React.ReactNode; footer?: React.ReactNode; className?: string }) {
+/** `bare`: no title bar and no close button (the title still names the dialog for assistive tech; Esc and a
+    click outside close it), and no surface of its own: the caller's className gives it one (a glass panel). */
+export function Dialog({ open, onClose, title, children, footer, className = "", bare = false }: { open: boolean; onClose: () => void; title: string; children: React.ReactNode; footer?: React.ReactNode; className?: string; bare?: boolean }) {
   const ref = useTrap(open, onClose);
   if (!open) return null;
+  if (bare) return (
+    <div className="fixed inset-0 z-50 grid place-items-center p-4" role="presentation">
+      <div className="tz-fade absolute inset-0 bg-black/25" onClick={onClose} />
+      <div ref={ref} role="dialog" aria-modal="true" aria-label={title} className={`tz-rise relative w-full max-w-[520px] rounded-[16px] p-3 ${className}`}>{children}</div>
+    </div>
+  );
   return (
     <div className="fixed inset-0 z-50 grid place-items-center p-4" role="presentation">
       <div className="tz-fade absolute inset-0 bg-black/40" onClick={onClose} />
